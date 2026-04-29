@@ -1,0 +1,8 @@
+Options -Indexes
+
+RewriteEngine On
+
+# Aktifkan PATH_INFO agar /module_mobile_api.php/events.json bisa ditangkap
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^module_mobile_api\.php/(.*)$ module_mobile_api.php/$1 [L,QSA]
